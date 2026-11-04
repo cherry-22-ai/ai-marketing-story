@@ -1,7 +1,9 @@
 
+window.FILM_MUSIC_STREAM="assets/audio/62d55cc617bc5be9.mp3";
 window.FILM_MUSIC_DATA={"fluffing-a-duck":"assets/audio/deac4b20614e8aad.mp3","carefree":"assets/audio/91bdc00a9f9a6b7c.mp3"};
 'use strict';
 // Licensed recordings replace the repeating oscillator bed; see MUSIC-CREDITS.md.
+window.FILM_MUSIC_STREAM=window.FILM_MUSIC_STREAM||'assets/story-score.mp3';
 window.FILM_MUSIC_BUFFERS=null;let filmMusicPromise;
 window.prepareFilmMusic=()=>filmMusicPromise||(filmMusicPromise=(async()=>{const ac=new OfflineAudioContext(2,1,24000),files=['fluffing-a-duck','carefree'];const buffers=await Promise.all(files.map(async name=>{const src=window.FILM_MUSIC_DATA?.[name]||`assets/${name}.mp3`;const response=await fetch(src);if(!response.ok)throw Error('配乐加载失败：'+name);return ac.decodeAudioData(await response.arrayBuffer())}));window.FILM_MUSIC_BUFFERS=buffers;return buffers;})());
 window.filmScore=function(ac,t0,dest){const buffers=window.FILM_MUSIC_BUFFERS;if(!buffers)throw Error('请先加载配乐');const master=ac.createGain();master.gain.value=.8;master.connect(dest);const times=window.FILM_TIMES,total=window.FILM_CONTENT.totalDuration;
