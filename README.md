@@ -1,39 +1,45 @@
-# 老板别慌，这局我来
+# 老板别慌，这局我来 · 小店经营冒险
 
-[打开互动作品](https://cherry-22-ai.github.io/ai-marketing-story/)
+中文互动作品集：从餐饮商家的营销需求出发，展示 AI 视频创意、视频模板复用与产品运营判断。
 
-一部可交互的 AI 营销与产品运营作品：从商家任务出发，展示内容表达、视频模板复用、质量检查与反馈迭代。
+[进入互动作品](https://cherry-22-ai.github.io/ai-marketing-story/)
 
-包含六条真实视频案例、本人及 AI 的工作分工、修改前后对照与完整八页调研报告。主线约两分四十五秒，片尾可继续工作日下午支线。
+包含二维互动故事、六条真实视频、本人判断与 AI 辅助分工、两组迭代证据，以及八页调研报告。案例默认加载轻量视频，可切换原片；进度和已看记录保存在当前浏览器。
 
-## 文件结构
+## 网站结构
 
 ```text
-index.html              网页入口
-README.md               项目说明与维护方法
-.nojekyll               直接发布静态文件
+index.html       地图首页与内容导航
+story.html       按需打开的故事、案例与报告阅读器
 assets/
-  css/                  网页样式与字体声明
-  js/                   播放器、故事、动画与案例配置
-  images/               角色、场景、案例封面与报告页面
-  audio/                背景音乐
-  fonts/                网页字体
+  css/           样式
+  js/            播放器、内容与动画脚本
+  images/        插画、视频封面与证据
+  audio/         配乐
+  fonts/         字体
   videos/
-    playback/           默认使用的轻量播放版
-    originals/          可切换查看的高清原片及对照素材
+    playback/    轻量播放视频
+    originals/   原片与对照素材
+.nojekyll        静态资源直接发布
 ```
 
-素材名中的短编码用于区分文件版本；脚本采用用途明确的名称，例如 `player.js`、`media.js`、`content.js`。
+GitHub Pages 使用现有仓库的 `main / root`。更新时保留根目录文件名和资源路径；不要只上传首页、改动哈希文件名，或把网站包再套一层文件夹。
 
-## 后续更新
+## 维护
 
-1. 修改并预览作品，生成新版发布文件。
-2. 将有改动的文件提交到本仓库的 `main` 分支，保留上述目录结构。
-3. 替换素材时同步更新引用路径，不必重复上传未修改的素材。
-4. 在 Actions 中确认 Pages 部署成功，再检查作品、案例、声音及调研报告。
+本仓库存放构建后的静态网站。制作项目的源文件为 `outputs/ai-marketing-film/adventure.html`、`adventure.css`、`adventure.js`、`adventure-player.css`、`content.js`及共享播放器文件。
 
-发布配置：Settings → Pages → Deploy from a branch → main → /(root)。入口始终为根目录小写 `index.html`，分享链接保持不变。
+在制作项目根目录运行：
 
-六条案例默认使用轻量视频，并保留切换高清原片入口。手机点击“开始故事”后按需开启声音。菜单替换环节为模板结构与校验点示范，不现场生成新视频。
+```sh
+python3 outputs/ai-marketing-film/scripts/build-adventure.py
+python3 outputs/ai-marketing-film/scripts/package-adventure.py --date YYYYMMDD
+```
 
-配乐署名与许可证见网页页脚；引擎和字体许可证保留在 HTML 内。
+构建输出 `outputs/github-pages/ai-marketing-adventure/` 和单文件 `老板别慌-小店经营冒险.html`。完成相应浏览器验证后，将网站目录内容更新到本仓库根目录；发布前检查远端最新提交，发布后验证正式入口。离线大 HTML 保留在交付目录，不上传此仓库。
+
+## 素材与表达
+
+地图为 AI 生成插画，六案例使用项目原片；本人判断与 AI 辅助工作分别说明。菜单替换交互展示可换内容、固定结构与校验点。耗时记录为个人实践描述，不代表商家总体平均或经营增长。
+
+配乐：Fluffing a Duck / Carefree — Kevin MacLeod（incompetech.com），[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，含片段剪辑及音量调整。引擎、字体许可保留在 `story.html`；GSAP / ScrollTrigger 3.13.0 许可说明保留在本地脚本头部。

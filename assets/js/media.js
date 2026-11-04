@@ -7,7 +7,7 @@ window.FILM_EVIDENCE_ASSETS={"comparison":"assets/images/3e1ecf9dbb4eaf77.jpg","
 // Main-story previews are optimized for streaming; the gallery retains original files.
 window.FILM_MEDIA=(()=>{
  const entries=window.FILM_CONTENT.cases.map((item,i)=>{
-  const video=document.createElement('video');video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.preload='none';video.muted=true;video.style.display='none';video.setAttribute('aria-hidden','true');
+  const video=document.createElement('video');video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('data-case-index',i);video.setAttribute('webkit-playsinline','');video.preload='none';video.muted=true;video.style.display='none';video.setAttribute('aria-hidden','true');
   video.src=window.FILM_PLAYBACK_VIDEOS?.[i]||window.OFFLINE_VIDEOS?.[i]||item.src;document.body.append(video);
   const poster=new Image();poster.src=window.CASE_POSTERS[i];
   const e={video,poster,error:false,blocked:false,starting:false,warmed:false,waitingAt:null};
